@@ -38,9 +38,9 @@ if "--only" in sys.argv:
 
 
 def ids_in(batch):
-    first = int(re.search(r"sheet_(\d+)", batch[0]).group(1)) * 30
-    last = (int(re.search(r"sheet_(\d+)", batch[-1]).group(1)) + 1) * 30
-    return [str(r["id"]) for r in inv[first:last]]
+    # sheet by sheet: past 100 sheets the names no longer sort in number order
+    starts = [int(re.search(r"sheet_(\d+)", s).group(1)) * 30 for s in batch]
+    return [str(r["id"]) for a in starts for r in inv[a:a + 30]]
 
 
 def run(n, batch):
