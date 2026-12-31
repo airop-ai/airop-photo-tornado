@@ -81,13 +81,17 @@ def finish():
 def running():
     try:
         with urllib.request.urlopen(URL + "api/state", timeout=2) as r:
-            return "categories" in json.load(r)
+            state = json.load(r)
+            return state if "categories" in state else None
     except (OSError, ValueError):
-        return False
+        return None
 
 
 def open_page(query=""):
-    if not running():
+    state = running()
+    if state and state.get("sorted") != read(os.path.join(DATA, "source.json"), {}).get("sorted"):
+        sys.exit("다른 폴더에서 켠 사진 회오리 화면이 남아 있어요. 그 폴더에서 stop을 하거나, PORT=8766을 앞에 붙여 다시 실행해 주세요.")
+    if not state:
         os.makedirs(WORK, exist_ok=True)
         quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
         extra = {"creationflags": 0x00000208} if WIN else {"start_new_session": True}  # 대화가 끝나도 화면 유지
@@ -106,9 +110,13 @@ def open_page(query=""):
 
 
 def stop():
-    if running() and os.path.exists(PIDFILE):
-        with open(PIDFILE) as f:
-            os.kill(int(f.read()), 15)
+    if not running():
+        return print("켜진 화면이 없어요.")
+    if not os.path.exists(PIDFILE):
+        sys.exit("이 폴더에서 켠 화면이 아니라서 끄지 않았어요.")
+    with open(PIDFILE) as f:
+        os.kill(int(f.read()), 15)
+    os.remove(PIDFILE)
     print("화면을 껐어요.")
 
 
