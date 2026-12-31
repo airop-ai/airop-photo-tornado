@@ -1,0 +1,107 @@
+[
+ {
+  "key": "selfies",
+  "kind": "photo",
+  "label": "\uc140\uce74",
+  "emoji": "\ud83e\udd33",
+  "rule": "front-camera and mirror selfies of one person"
+ },
+ {
+  "key": "people",
+  "kind": "photo",
+  "label": "\uc778\ubb3c",
+  "emoji": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+  "rule": "photos of other people, groups, family, friends, portraits taken by someone else"
+ },
+ {
+  "key": "pets",
+  "kind": "photo",
+  "label": "\ub3d9\ubb3c",
+  "emoji": "\ud83d\udc36",
+  "rule": "dogs, cats, any animal is the main subject"
+ },
+ {
+  "key": "food",
+  "kind": "photo",
+  "label": "\uc74c\uc2dd\u00b7\uce74\ud398",
+  "emoji": "\ud83c\udf5c",
+  "rule": "meals, snacks, drinks, cafes, the food is the subject"
+ },
+ {
+  "key": "travel",
+  "kind": "photo",
+  "label": "\uc5ec\ud589\u00b7\ud48d\uacbd",
+  "emoji": "\ud83c\udfd4\ufe0f",
+  "rule": "mountains, beaches, landscapes, monuments, trips, sky and sunsets"
+ },
+ {
+  "key": "sports",
+  "kind": "photo",
+  "label": "\uc6b4\ub3d9",
+  "emoji": "\ud83c\udfc3",
+  "rule": "exercise and sports: gym, running, cycling, swimming, ball games, stadiums, matches, races, workout photos"
+ },
+ {
+  "key": "city",
+  "kind": "photo",
+  "label": "\ub3c4\uc2dc\u00b7\uac70\ub9ac",
+  "emoji": "\ud83c\udf03",
+  "rule": "streets, buildings, malls, cars, concerts, festivals, night city (not sports)"
+ },
+ {
+  "key": "home",
+  "kind": "photo",
+  "label": "\uc77c\uc0c1\u00b7\ubb3c\uac74",
+  "emoji": "\ud83c\udfe0",
+  "rule": "rooms, desk setups, objects, shopping, products, anything everyday"
+ },
+ {
+  "key": "docs",
+  "kind": "photo",
+  "label": "\ubb38\uc11c\u00b7\uc601\uc218\uc99d",
+  "emoji": "\ud83e\uddfe",
+  "rule": "photos of paper (IDs, bills, notes, whiteboards) and screenshots of payments, bookings, tickets, orders"
+ },
+ {
+  "key": "memes",
+  "kind": "photo",
+  "label": "\uc800\uc7a5\ud55c \uae00",
+  "emoji": "\ud83d\udca1",
+  "rule": "screenshots of other people's posts, reels, tweets, articles, memes, ideas saved for later"
+ },
+ {
+  "key": "screenshots",
+  "kind": "photo",
+  "label": "\uc2a4\ud06c\ub9b0\uc0f7",
+  "emoji": "\ud83d\udcf1",
+  "rule": "any other screenshot: chats, apps, settings, maps, emails"
+ },
+ {
+  "key": "vtalk",
+  "kind": "video",
+  "label": "\ub9d0\ud558\ub294 \uc601\uc0c1",
+  "emoji": "\ud83c\udf99\ufe0f",
+  "rule": "a person talking to the camera, vlogs, selfie videos"
+ },
+ {
+  "key": "vtravel",
+  "kind": "video",
+  "label": "\uc5ec\ud589 \uc601\uc0c1",
+  "emoji": "\ud83d\ude97",
+  "rule": "trips, landscapes, roads, outdoor scenery"
+ },
+ {
+  "key": "vscreen",
+  "kind": "video",
+  "label": "\ud654\uba74 \ub179\ud654",
+  "emoji": "\ud83d\udda5\ufe0f",
+  "rule": "recordings of a phone or computer screen"
+ },
+ {
+  "key": "vclips",
+  "kind": "video",
+  "label": "\uc77c\uc0c1 \uc601\uc0c1",
+  "emoji": "\ud83c\udfac",
+  "rule": "every other video: friends, family, pets, food, events"
+ }
+]

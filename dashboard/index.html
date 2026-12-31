@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사진 회오리</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23c2412f'/%3E%3Crect x='6' y='6' width='12' height='12' rx='2' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="mx-logo"><i data-icon="images"></i>사진 회오리</span>
+  <span class="mx-pill" id="pill"><span class="dot"></span><span id="pilltext">준비 중</span></span>
+  <span class="spacer"></span>
+  <button class="mx-icon" id="theme" aria-label="Switch to dark mode"></button>
+  <button class="mx-btn" id="btnNew" hidden><i data-icon="plus"></i>새로 정리</button>
+  <button class="mx-btn solid" id="go"><i data-icon="play"></i><span>클로드에 맡기기</span></button>
+</header>
+
+<main class="app" id="app">
+  <div class="mx-title">
+    <h1>내 사진 정리</h1>
+    <span class="mx-count" id="total" hidden>0</span>
+    <span class="mx-sub" id="source"></span>
+    <span class="spacer"></span>
+    <button class="mx-btn small" id="btnFolders"><i data-icon="pencil"></i>폴더 바꾸기</button>
+    <button class="mx-btn small" id="btnOpen" hidden><i data-icon="folder"></i>정리본 열기</button>
+  </div>
+
+  <section class="mx-kpis" style="--n:6">
+    <div class="mx-kpi"><h3>확인한 사진</h3><b id="k-checked">0</b><small id="k-checked-s">사진과 영상</small></div>
+    <div class="mx-kpi"><h3>나눈 사진</h3><b id="k-photos">0</b><small>&nbsp;</small></div>
+    <div class="mx-kpi vid-kpi"><h3>나눈 영상</h3><b id="k-videos">0</b><small>&nbsp;</small></div>
+    <div class="mx-kpi"><h3>만든 폴더</h3><b><span id="k-folders">0</span><span class="of">/<span id="k-ftotal">0</span></span></b><small>&nbsp;</small></div>
+    <div class="mx-kpi"><h3>겹친 사진</h3><b id="k-dupes">0</b><small>따로 모음</small></div>
+    <div class="mx-kpi"><h3>비울 수 있는 용량</h3><b id="k-saved">0 MB</b><small>직접 지우면</small></div>
+    <div class="progress"><i id="bar"></i></div>
+  </section>
+
+  <section class="board">
+    <div class="col"><div class="col-h"><span>사진</span><em id="pcount">0</em></div><div class="cards" id="photos"></div></div>
+    <div class="stage" id="stage">
+      <div class="center" id="done">
+        <div class="check"><i data-icon="check"></i></div>
+        <div class="big"><span id="bigN">0</span>장 정리 끝</div>
+        <div class="mx-sub"><b id="bigF">폴더 0개</b>로 나눴어요</div>
+        <div class="chips"><span class="chip" id="chipD"></span><span class="chip" id="chipS"></span></div>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="col right"><div class="col-h"><span>영상·겹친 사진</span><em id="vcount">0</em></div><div class="cards" id="videos"></div></div>
+  </section>
+</main>
+
+<div id="sphere"></div>
+<div id="fly"></div>
+<canvas id="confetti"></canvas>
+<div id="overlay"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
