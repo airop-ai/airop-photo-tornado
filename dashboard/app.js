@@ -4,7 +4,9 @@
 const params = new URLSearchParams(location.search);
 const DEMO = params.has("demo");
 const BASE = DEMO ? "demo/" : "data/";
-const REPLAY_MS = (+params.get("d") || 12) * 1000;
+const replayMs = () => (+params.get("d") || Math.max(2.2, items.length / 600)) * 1000;  // over 600 photos a second the browser stalls
+const SPIN = +params.get("spin") || 4.5;  // tornado spin only, not the flying speed
+const SPREAD_MS = 600, GATHER_MS = 1000, HOLD_MS = 467;  // opening: photos cover the screen, get sucked in, spin once
 const TOKENS_PER_FILE = 980;
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString("ko-KR");
@@ -143,8 +145,9 @@ function buildSphere(srcs) {
     const img = srcs[i]();
     $("sphere").append(img);
     // sqrt: the wide top of the funnel gets more photos than the narrow tip
-    tiles.push({ el: img, h: Math.sqrt((i + 0.5) / T), th: golden * i, jr: 0.82 + Math.random() * 0.3, left: 0, sx: 0, sy: 0, s: 1, alive: true });
+    tiles.push({ el: img, h: Math.sqrt((i + 0.5) / T), th: golden * i, jr: 0.82 + Math.random() * 0.3, left: 0, sx: 0, sy: 0, s: 1, alive: true, wait: Math.random() });
   }
+  shuffle(tiles.map((_, i) => i)).forEach((c, i) => { tiles[i].cell = c; });
 }
 function sphereFromItems() {
   order = shuffle(items.map((_, i) => i));
@@ -162,16 +165,26 @@ function drawSphere(dt) {
   const top = r.top + r.height * 0.08, tip = r.top + r.height * (mode === "running" ? 0.68 : 0.92);
   const Rt = Math.min(r.width * 0.5, (tip - top) * 0.52), Rb = Math.max(6, r.width * 0.03), cx = r.left + r.width / 2;
   const base = Math.max(26, Math.min(50, Math.sqrt(Math.PI * Rt * (tip - top) / tiles.length)));
-  const step = Math.min(50, dt);
+  const step = Math.min(50, dt), since = run === "replay" ? t - (t0 - SPREAD_MS - GATHER_MS - HOLD_MS) : Infinity;
+  const W = innerWidth, H = innerHeight, cols = Math.ceil(Math.sqrt(tiles.length * W / H)), rows = Math.max(1, Math.floor(tiles.length / cols));  // floor: leftovers stack, no hole in the last row
   for (const p of tiles) {
     if (!p.alive) continue;
-    p.th += step * (0.0011 + 0.0024 * (1 - p.h));
+    p.th += (run === "replay" ? SPIN : 1) * step * (0.0011 + 0.0024 * (1 - p.h));
     const R = (Rb + (Rt - Rb) * Math.pow(p.h, 1.05)) * p.jr;
     const sway = Math.sin(t * 0.0012 + p.h * 2.6) * Rt * 0.12 * (1 - p.h), d = Math.sin(p.th);
     p.s = base / 28 * (0.6 + 0.4 * p.h) * (1 + 0.2 * d);
     p.sx = cx + sway + Math.cos(p.th) * R; p.sy = tip - p.h * (tip - top) + d * R * 0.24;
-    p.el.style.transform = `translate3d(${(p.sx - 14).toFixed(1)}px,${(p.sy - 14).toFixed(1)}px,0) rotate(${(Math.cos(p.th) * 14).toFixed(1)}deg) scale(${p.s.toFixed(3)})`;
-    p.el.style.opacity = (0.45 + 0.55 * (d + 1) / 2).toFixed(2);
+    let rot = Math.cos(p.th) * 14, op = 0.45 + 0.55 * (d + 1) / 2;
+    if (since < SPREAD_MS + GATHER_MS) {  // opening: from a grid over the whole screen into the funnel
+      const k = ease(Math.max(0, Math.min(1, (since - SPREAD_MS - p.wait * GATHER_MS * 0.4) / (GATHER_MS * 0.6))));
+      const gx = (p.cell % cols + 0.5) * W / cols, gy = (Math.floor(p.cell / cols) % rows + 0.5) * H / rows;
+      const dx = p.sx - gx, dy = p.sy - gy, swirl = Math.sin(Math.PI * k) * 0.35;
+      p.sx = gx + dx * k - dy * swirl; p.sy = gy + dy * k + dx * swirl;
+      p.s += (Math.min(W / cols, H / rows) / 28 * 0.94 - p.s) * (1 - k);
+      rot = rot * k + swirl * 260; op += (1 - op) * (1 - k);
+    }
+    p.el.style.transform = `translate3d(${(p.sx - 14).toFixed(1)}px,${(p.sy - 14).toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${p.s.toFixed(3)})`;
+    p.el.style.opacity = op.toFixed(2);
     p.el.style.zIndex = Math.round((d + 1) * 50);
   }
 }
@@ -233,8 +246,8 @@ function celebrate() { run = "idle"; finishing = false; mode = "done"; setHeader
 function replay() {
   document.body.classList.remove("is-done");
   buildCards(); sphereFromItems();
-  run = "replay"; t0 = performance.now(); released = 0;
-  setPill("busy", "클로드가 사진을 보고 있어요");
+  run = "replay"; t0 = performance.now() + SPREAD_MS + GATHER_MS + HOLD_MS; released = 0;
+  setPill("busy", "정리한 결과를 다시 보여 주는 중");
 }
 
 /* ---------- KPIs and the frame loop ---------- */
@@ -256,7 +269,7 @@ function tick(now) {
   const dt = now - last; last = now;
   drawSphere(dt);
   if (run === "replay") {
-    const want = Math.min(items.length, Math.floor(items.length * ease(Math.min(1, (now - t0) / REPLAY_MS))));
+    const want = Math.min(items.length, Math.floor(items.length * (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, (now - t0) / replayMs())))) / 2));
     while (released < want) release(items[order[released]]);
   }
   if (run === "live" && queue.length) {  // labels arrive in batches: spread them out so it flows

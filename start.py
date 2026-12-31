@@ -75,7 +75,7 @@ def finish():
     if bad:  # 빠진 사진이 엉뚱한 폴더로 조용히 들어가지 않게 멈춘다
         sys.exit(f"답이 없거나 폴더 이름이 틀린 사진 {len(bad)}장: {', '.join(bad[:60])}\n이 번호만 다시 보고 채워 주세요.")
     script("apply.py", src["source"].rstrip("/\\") + " (정리본)")
-    open_page("?auto&d=10")
+    open_page("?auto")
 
 
 def running():
