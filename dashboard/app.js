@@ -104,11 +104,12 @@ function setPill(kind, text) {
 }
 function setHeader() {
   const src = mode === "setup" ? pick.source : S.source;
-  $("source").textContent = src ? tilde(src) + (S.limit && mode !== "setup" ? ` · 일부만 ${fmt(S.limit)}` : "") : "";
+  $("source").textContent = src ? src.split(/[\\/]/).filter(Boolean).pop() + (S.limit && mode !== "setup" ? ` · 일부만 ${fmt(S.limit)}` : "") : "";
   $("total").hidden = !items.length || mode === "setup";
   $("total").textContent = fmt(items.length);
   $("btnOpen").hidden = !(mode === "done" && S.sorted);
   $("btnNew").hidden = mode !== "done";
+  $("go").querySelector("span").textContent = mode === "done" ? "다시 보기" : "클로드에 맡기기";
   $("k-checked-s").textContent = items.length && mode !== "setup" ? size(items.reduce((s, r) => s + r.bytes, 0)) + " 읽음" : "사진과 영상";
   document.body.dataset.mode = mode;
 }

@@ -11,7 +11,7 @@
   "kind": "photo",
   "label": "\uc778\ubb3c",
   "emoji": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
-  "rule": "photos of other people, groups, family, friends, portraits taken by someone else"
+  "rule": "photos of other people, groups, family, friends, portraits taken by someone else, crowds only when the people are the subject"
  },
  {
   "key": "pets",
@@ -32,7 +32,7 @@
   "kind": "photo",
   "label": "\uc5ec\ud589\u00b7\ud48d\uacbd",
   "emoji": "\ud83c\udfd4\ufe0f",
-  "rule": "mountains, beaches, landscapes, monuments, trips, sky and sunsets"
+  "rule": "mountains, beaches, landscapes, monuments, trips, sky and sunsets, flowers and nature, sightseeing interiors such as churches and palaces, airplanes"
  },
  {
   "key": "sports",
@@ -53,21 +53,21 @@
   "kind": "photo",
   "label": "\uc77c\uc0c1\u00b7\ubb3c\uac74",
   "emoji": "\ud83c\udfe0",
-  "rule": "rooms, desk setups, objects, shopping, products, anything everyday"
+  "rule": "rooms, desk setups, objects, shopping, products, anything everyday, toys, art, exhibits"
  },
  {
   "key": "docs",
   "kind": "photo",
   "label": "\ubb38\uc11c\u00b7\uc601\uc218\uc99d",
   "emoji": "\ud83e\uddfe",
-  "rule": "photos of paper (IDs, bills, notes, whiteboards) and screenshots of payments, bookings, tickets, orders"
+  "rule": "photos of paper (IDs, bills, notes, whiteboards) and screenshots of payments, bookings, tickets, orders, scanned magazine or book pages"
  },
  {
   "key": "memes",
   "kind": "photo",
   "label": "\uc800\uc7a5\ud55c \uae00",
   "emoji": "\ud83d\udca1",
-  "rule": "screenshots of other people's posts, reels, tweets, articles, memes, ideas saved for later"
+  "rule": "screenshots of other people's posts, reels, tweets, articles, memes, ideas saved for later (screenshots only, not scanned paper)"
  },
  {
   "key": "screenshots",
